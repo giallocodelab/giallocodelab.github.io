@@ -1,4 +1,5 @@
-/* GialloCode Lab — stile carta e inchiostro, come le app. */
+/* GialloCode Lab — lo stesso foglio di carta delle app: fondo carta,
+   inchiostro, il segnale arancio e i titoli stretti di ZeroLate. */
 
 @font-face {
   font-family: "Archivo";
@@ -18,25 +19,23 @@
   font-weight: 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("/fonts/archivo-narrow-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 
 :root {
-  --carta: #f1ece2;
-  --carta-chiara: #f7f4ee;
-  --inchiostro: #111111;
+  --carta: #f7f4ee;
+  --carta-scura: #ece6da;
+  --inchiostro: #161513;
   --tenue: #5f5a52;
   --linea: #d8d1c4;
   --segnale: #e8602c;
   --giallo: #f2c230;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --carta: #111111;
-    --carta-chiara: #1b1b1b;
-    --inchiostro: #efeae0;
-    --tenue: #a39d92;
-    --linea: #34322e;
-  }
+  --stretto: "Archivo Narrow", "Archivo", system-ui, sans-serif;
+  --larghezza: 1120px;
 }
 
 * {
@@ -45,6 +44,13 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -52,217 +58,617 @@ body {
   background: var(--carta);
   color: var(--inchiostro);
   font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.6;
 }
 
-.pagina {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 20px 48px;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-/* Testata: nome dello studio e riga spessa. */
+a {
+  color: inherit;
+  text-decoration-color: var(--segnale);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+.bottone:focus-visible {
+  outline: 3px solid var(--segnale);
+  outline-offset: 3px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+/* ---------- Testata ---------- */
+
 .testata {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 22px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 20px 0 14px;
-  border-bottom: 4px solid var(--inchiostro);
+  gap: 16px;
 }
 
 .marchio {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--inchiostro);
-  text-decoration: none;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 14px;
+  font-size: 17px;
+  text-decoration: none;
 }
 
-.marchio .quadrato {
-  width: 14px;
-  height: 14px;
+.marchio::before {
+  content: "";
+  width: 16px;
+  height: 16px;
   background: var(--giallo);
-  outline: 2px solid var(--inchiostro);
+  box-shadow: 0 0 0 2.5px var(--inchiostro);
+}
+
+.testata nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 16px;
 }
 
 .testata nav a {
-  color: var(--tenue);
   text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--tenue);
 }
 
 .testata nav a:hover {
   color: var(--inchiostro);
 }
 
-h1 {
-  font-size: clamp(34px, 8vw, 52px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin: 40px 0 12px;
-}
+/* ---------- Pulsanti ---------- */
 
-h2 {
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 44px 0 12px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--inchiostro);
-}
-
-h3 {
-  font-size: 18px;
-  margin: 24px 0 6px;
-}
-
-p {
-  margin: 0 0 14px;
-}
-
-.sottotitolo {
-  font-size: 20px;
-  color: var(--tenue);
-  max-width: 34ch;
-}
-
-a {
-  color: var(--inchiostro);
-  text-decoration-color: var(--segnale);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-ul {
-  padding-left: 20px;
-  margin: 0 0 14px;
-}
-
-li {
-  margin-bottom: 6px;
-}
-
-li::marker {
-  color: var(--segnale);
-}
-
-/* Scheda di un'app nella pagina dello studio. */
-.scheda {
-  display: flex;
-  gap: 18px;
+.bottone {
+  display: inline-flex;
   align-items: center;
-  padding: 18px;
-  margin-top: 16px;
-  background: var(--carta-chiara);
-  border: 2px solid var(--inchiostro);
-  color: var(--inchiostro);
-  text-decoration: none;
-}
-
-.scheda:hover {
-  border-left: 8px solid var(--segnale);
-  padding-left: 12px;
-}
-
-.scheda strong {
-  display: block;
-  font-size: 22px;
-}
-
-.scheda span {
-  color: var(--tenue);
-}
-
-.icona {
-  flex: none;
-  width: 64px;
-  height: 64px;
-}
-
-/* Intestazione della pagina di un'app. */
-.app-testa {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  margin-top: 40px;
-}
-
-.app-testa h1 {
-  margin: 0 0 6px;
-}
-
-.app-testa .icona {
-  width: 88px;
-  height: 88px;
-}
-
-/* Pulsante di download. */
-.scarica {
-  display: inline-block;
-  margin: 24px 0 8px;
+  gap: 12px;
   padding: 16px 26px;
   background: var(--inchiostro);
   color: var(--carta);
   font-weight: 700;
   font-size: 18px;
   text-decoration: none;
-  border-bottom: 6px solid var(--segnale);
+  border-bottom: 5px solid var(--segnale);
 }
 
-.scarica:hover {
-  background: var(--segnale);
-  color: #111111;
+.bottone:hover {
+  background: #000;
+}
+
+.bottone svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bottone.piccolo {
+  padding: 9px 16px;
+  font-size: 15px;
+  border-bottom-width: 3px;
+  color: var(--carta);
+}
+
+.testata nav .bottone.piccolo {
+  color: var(--carta);
+}
+
+/* ---------- Telefoni ---------- */
+
+.telefono {
+  width: 100%;
+  max-width: 290px;
+  aspect-ratio: 576 / 1210;
+  border: 9px solid var(--inchiostro);
+  border-radius: 38px;
+  overflow: hidden;
+  background: var(--carta);
+  box-shadow: 0 30px 60px -30px rgba(40, 30, 10, 0.45);
+}
+
+.telefono img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Apertura di ZeroLate ---------- */
+
+.apertura {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.apertura h1 {
+  font-family: var(--stretto);
+  font-size: clamp(52px, 8.4vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  margin: 0 0 24px;
+}
+
+.apertura .introduzione {
+  font-size: 21px;
+  color: var(--tenue);
+  max-width: 30em;
+  margin-bottom: 30px;
 }
 
 .dettagli {
-  color: var(--tenue);
+  margin-top: 14px;
   font-size: 15px;
+  color: var(--tenue);
 }
 
-/* Riquadro di nota, con il bordo arancio a sinistra. */
+.coppia {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 560px;
+}
+
+.coppia .telefono {
+  position: absolute;
+  max-width: 270px;
+}
+
+.coppia .dietro {
+  right: 4%;
+  top: 0;
+  transform: rotate(4deg);
+}
+
+.coppia .davanti {
+  left: 6%;
+  top: 46px;
+  transform: rotate(-3deg);
+  z-index: 1;
+}
+
+/* Il timbro "Fatto" dell'archivio: l'unico gesto grande della pagina. */
+.timbro {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-30%) rotate(-9deg);
+  padding: 8px 22px 6px;
+  border: 5px solid var(--segnale);
+  color: var(--segnale);
+  font-family: var(--stretto);
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  background: rgba(247, 244, 238, 0.86);
+  animation: timbra 0.5s 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes timbra {
+  from {
+    opacity: 0;
+    transform: translateX(-30%) rotate(-9deg) scale(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-30%) rotate(-9deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timbro {
+    animation: none;
+  }
+}
+
+/* ---------- Funzioni ---------- */
+
+.funzioni {
+  border-top: 3px solid var(--inchiostro);
+}
+
+.funzione {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.funzione + .funzione {
+  border-top: 1px solid var(--linea);
+}
+
+.funzione .telefono {
+  justify-self: center;
+}
+
+.funzione:nth-child(even) .testo {
+  order: 2;
+}
+
+.funzione h2 {
+  font-family: var(--stretto);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  margin: 0 0 20px;
+}
+
+.funzione .testo p {
+  max-width: 30em;
+  color: var(--tenue);
+}
+
+.funzione ul {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+
+.funzione li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--linea);
+}
+
+.funzione li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--quadratino, var(--segnale));
+  transform: translateY(-1px);
+}
+
+/* I colori delle categorie dell'app. */
+.c-documenti { --quadratino: #4a6fa5; }
+.c-veicoli { --quadratino: #5c6b73; }
+.c-pagamenti { --quadratino: #3a7d6b; }
+.c-casa { --quadratino: #b07d48; }
+.c-salute { --quadratino: #b5545c; }
+.c-personali { --quadratino: #a6627d; }
+.c-abbonamenti { --quadratino: #7a5c99; }
+.c-lavoro { --quadratino: #2f7e8c; }
+
+/* ---------- Promesse: offline, niente account... ---------- */
+
+.promesse {
+  background: var(--inchiostro);
+  color: var(--carta);
+}
+
+.promesse .dentro {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 72px 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.promesse h3 {
+  font-family: var(--stretto);
+  font-size: 30px;
+  line-height: 1.05;
+  margin: 0 0 10px;
+  padding-top: 14px;
+  border-top: 4px solid var(--segnale);
+}
+
+.promesse p {
+  color: #c9c3b8;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* ---------- Galleria ---------- */
+
+.galleria {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 80px 24px 40px;
+}
+
+.galleria h2,
+.installa h2 {
+  font-family: var(--stretto);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  margin: 0 0 32px;
+}
+
+.striscia {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 220px;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 8px 4px 28px;
+  scroll-snap-type: x mandatory;
+}
+
+.striscia figure {
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.striscia .telefono {
+  border-width: 7px;
+  border-radius: 30px;
+  box-shadow: none;
+}
+
+.striscia figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--tenue);
+}
+
+/* ---------- Installazione ---------- */
+
+.installa {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.passi {
+  counter-reset: passo;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.passi li {
+  counter-increment: passo;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--linea);
+}
+
+.passi li::before {
+  content: counter(passo);
+  font-family: var(--stretto);
+  font-size: 34px;
+  line-height: 1;
+}
+
 .nota {
-  padding: 12px 16px;
-  margin: 18px 0;
-  background: var(--carta-chiara);
-  border-left: 4px solid var(--segnale);
+  padding: 16px 20px;
+  margin: 20px 0;
+  background: var(--carta-scura);
+  border-left: 5px solid var(--segnale);
 }
 
 .nota p:last-child {
   margin-bottom: 0;
 }
 
-ol.passi {
-  padding-left: 22px;
+/* ---------- Testi lunghi (privacy) ---------- */
+
+.foglio {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+.foglio h1 {
+  font-family: var(--stretto);
+  font-size: clamp(44px, 8vw, 72px);
+  line-height: 0.95;
+  margin: 24px 0 10px;
+}
+
+.foglio h2 {
+  font-family: var(--stretto);
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 44px 0 12px;
+  padding-top: 14px;
+  border-top: 3px solid var(--inchiostro);
+}
+
+.foglio ul {
+  padding-left: 20px;
+}
+
+.foglio li {
+  margin-bottom: 8px;
+}
+
+.foglio li::marker {
+  color: var(--segnale);
 }
 
 .aggiornata {
   color: var(--tenue);
+  font-size: 16px;
+}
+
+/* ---------- Pagina dello studio ---------- */
+
+.studio {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.studio h1 {
+  font-family: var(--stretto);
+  font-size: clamp(52px, 9vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  margin: 0 0 24px;
+  max-width: 11em;
+}
+
+.studio .introduzione {
+  font-size: 21px;
+  color: var(--tenue);
+  max-width: 32em;
+}
+
+.app {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 32px;
+  background: var(--carta-scura);
+  text-decoration: none;
+  border-left: 8px solid var(--segnale);
+}
+
+.app .telefono {
+  border-width: 6px;
+  border-radius: 26px;
+  box-shadow: none;
+}
+
+.app h2 {
+  font-family: var(--stretto);
+  font-size: 52px;
+  line-height: 1;
+  margin: 0 0 10px;
+}
+
+.app p {
+  color: var(--tenue);
+  max-width: 30em;
+}
+
+.app .vai {
+  font-weight: 700;
+  color: var(--inchiostro);
+  text-decoration: underline;
+  text-decoration-color: var(--segnale);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Piede ---------- */
+
+.piede {
+  border-top: 3px solid var(--inchiostro);
+}
+
+.piede .dentro {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--tenue);
   font-size: 15px;
 }
 
-.piede {
-  margin-top: 56px;
-  padding-top: 14px;
-  border-top: 2px solid var(--inchiostro);
-  color: var(--tenue);
-  font-size: 14px;
+.piede p {
+  margin: 0;
+  max-width: 46em;
 }
 
-.piede a {
-  color: var(--tenue);
+/* ---------- Schermi stretti ---------- */
+
+@media (max-width: 860px) {
+  .apertura,
+  .funzione,
+  .installa {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .apertura {
+    padding-top: 16px;
+  }
+
+  .coppia {
+    min-height: 500px;
+  }
+
+  .coppia .telefono {
+    max-width: 230px;
+  }
+
+  .coppia .davanti {
+    left: 2%;
+  }
+
+  .coppia .dietro {
+    right: 2%;
+  }
+
+  .timbro {
+    font-size: 40px;
+  }
+
+  .funzione {
+    padding: 56px 24px;
+  }
+
+  .funzione:nth-child(even) .testo {
+    order: 0;
+  }
+
+  .promesse .dentro {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .app .telefono {
+    max-width: 180px;
+  }
+
+  .testata nav .solo-largo {
+    display: none;
+  }
 }
 
-/* L'icona ha il fondo carta come la pagina: un bordo leggero la stacca. */
-.icona {
-  border-radius: 20%;
-  box-shadow: 0 0 0 2px var(--linea);
+@media (max-width: 480px) {
+  body {
+    font-size: 17px;
+  }
+
+  .promesse .dentro {
+    grid-template-columns: 1fr;
+  }
+
+  .coppia {
+    min-height: 430px;
+  }
+
+  .coppia .telefono {
+    max-width: 196px;
+  }
 }

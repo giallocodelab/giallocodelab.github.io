@@ -3,86 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZeroLate — scadenze e promemoria</title>
-  <meta name="description" content="ZeroLate: tutte le tue scadenze in un posto, con gli avvisi al momento giusto. Gratis, offline, senza account e senza pubblicità.">
+  <title>ZeroLate — le scadenze, prima che scadano</title>
+  <meta name="description" content="ZeroLate tiene tutte le tue scadenze in un posto e ti avvisa al momento giusto. Gratis, offline, senza account e senza pubblicità.">
+  <meta property="og:title" content="ZeroLate — le scadenze, prima che scadano">
+  <meta property="og:description" content="Documenti, auto, casa, bollette: tutte le scadenze in un posto, con gli avvisi al momento giusto.">
+  <meta property="og:image" content="https://giallocodelab.github.io/zerolate/img/agenda.webp">
   <link rel="icon" href="/zerolate/icona.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-narrow-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/stile.css">
 </head>
 <body>
-  <div class="pagina">
-    <header class="testata">
-      <a class="marchio" href="/"><span class="quadrato" aria-hidden="true"></span>GialloCode Lab</a>
-      <nav><a href="/zerolate/privacy/">Privacy</a></nav>
-    </header>
+  <header class="testata">
+    <a class="marchio" href="/">GialloCode Lab</a>
+    <nav>
+      <a class="solo-largo" href="#installa">Come si installa</a>
+      <a class="solo-largo" href="/zerolate/privacy/">Privacy</a>
+      <a class="bottone piccolo" href="#installa">Scarica</a>
+    </nav>
+  </header>
 
-    <main>
-      <div class="app-testa">
-        <img class="icona" src="/zerolate/icona.svg" alt="Icona di ZeroLate">
+  <main>
+    <section class="apertura">
+      <div>
+        <h1>Le scadenze, prima che scadano.</h1>
+        <p class="introduzione">
+          Carta d'identità, revisione, bollo, affitto, dentista. ZeroLate
+          le tiene tutte in un posto e ti avvisa quando è il momento di
+          muoverti, non quando è troppo tardi.
+        </p>
+        <a class="bottone" href="https://github.com/giallocodelab/giallocodelab.github.io/releases/download/zerolate-1.0.0/ZeroLate-1.0.0.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM4 19h16v2H4z"/></svg>
+          Scarica per Android
+        </a>
+        <p class="dettagli">Gratis, versione 1.0.0, Android 7 o successivo, 69&nbsp;MB.</p>
+      </div>
+
+      <div class="coppia" aria-hidden="true">
+        <div class="telefono dietro"><img src="/zerolate/img/archivio.webp" alt=""></div>
+        <div class="telefono davanti"><img src="/zerolate/img/agenda.webp" alt=""></div>
+        <span class="timbro">Fatto</span>
+      </div>
+    </section>
+
+    <div class="funzioni">
+      <section class="funzione">
+        <div class="testo">
+          <h2>Tutto quello che scade, in ordine.</h2>
+          <p>
+            Ogni scadenza ha il suo giorno, la sua categoria e, se torna,
+            la sua ripetizione: ogni mese, ogni sei mesi, ogni dieci anni.
+            Le guardi in elenco o sul calendario del mese.
+          </p>
+          <ul>
+            <li class="c-documenti">Documenti come carta d'identità, patente, passaporto</li>
+            <li class="c-veicoli">Auto e moto: revisione, bollo, assicurazione, gomme</li>
+            <li class="c-pagamenti">Affitto, bollette, rate, multe</li>
+            <li class="c-salute">Visite, controlli, vaccini</li>
+          </ul>
+        </div>
+        <div class="telefono"><img src="/zerolate/img/categorie.webp" alt="Le categorie di ZeroLate, ognuna con il suo colore e la prossima scadenza" loading="lazy"></div>
+      </section>
+
+      <section class="funzione">
+        <div class="testo">
+          <h2>Sai quando muoverti.</h2>
+          <p>
+            Per i documenti ZeroLate conosce le regole italiane: ti dice da
+            quando puoi chiedere il rinnovo e cosa preparare. Poi ti avvisa
+            due mesi prima, un mese prima, una settimana prima.
+          </p>
+          <p>
+            Se la scadenza passa senza che tu l'abbia segnata, ti richiama
+            ogni giorno. Dalla notifica la segni come fatta o la sposti a
+            domani, senza aprire l'app.
+          </p>
+        </div>
+        <div class="telefono"><img src="/zerolate/img/dettaglio.webp" alt="Il dettaglio della carta d'identità con la tabella di marcia e le cose da preparare" loading="lazy"></div>
+      </section>
+
+      <section class="funzione">
+        <div class="testo">
+          <h2>Sai quanto ti costa.</h2>
+          <p>
+            Aggiungi l'importo e ZeroLate ti mostra quanto pagherai nei
+            prossimi 30 giorni e nei prossimi 12 mesi, mese per mese e per
+            categoria, contando anche le ripetizioni.
+          </p>
+        </div>
+        <div class="telefono"><img src="/zerolate/img/spese.webp" alt="Le spese dei prossimi mesi, mese per mese e per categoria" loading="lazy"></div>
+      </section>
+    </div>
+
+    <section class="promesse">
+      <div class="dentro">
         <div>
-          <h1>ZeroLate</h1>
-          <p class="sottotitolo">Le tue scadenze, in tempo. Sempre.</p>
+          <h3>Funziona senza internet</h3>
+          <p>L'app non ha nemmeno il permesso di usarlo.</p>
+        </div>
+        <div>
+          <h3>Nessun account</h3>
+          <p>La apri e inizi. Niente email, niente password.</p>
+        </div>
+        <div>
+          <h3>Nessuna pubblicità</h3>
+          <p>Gratis, senza banner e senza abbonamenti.</p>
+        </div>
+        <div>
+          <h3>I dati restano tuoi</h3>
+          <p>Tutto sul telefono, con il backup nella cartella che scegli.</p>
         </div>
       </div>
+    </section>
 
-      <p>
-        Carta d'identità, patente, revisione, bollo, bollette, abbonamenti:
-        ZeroLate le tiene tutte in un posto e ti avvisa al momento giusto.
-        Gratis, senza pubblicità, senza account. I dati restano sul tuo
-        telefono: l'app non usa internet.
-      </p>
-
-      <a class="scarica" href="https://github.com/giallocodelab/giallocodelab.github.io/releases/download/zerolate-1.0.0/ZeroLate-1.0.0.apk">Scarica ZeroLate</a>
-      <p class="dettagli">Versione 1.0.0 · Android 7.0 o successivo · circa 69&nbsp;MB</p>
-
-      <h2>Cosa fa</h2>
-      <ul>
-        <li><strong>Scadenze singole e ricorrenti</strong>: ogni mese, ogni anno o come preferisci, con l'agenda in elenco o a calendario.</li>
-        <li><strong>Avvisi quando servono</strong>: da due mesi prima fino al giorno stesso, e promemoria dopo la scadenza finché non la segni come fatta.</li>
-        <li><strong>Pensata per l'Italia</strong>: modelli pronti per documenti, auto, casa e bollette, con le regole di rinnovo italiane.</li>
-        <li><strong>Leggi la data da una foto</strong>: inquadri il documento e la data si compila da sola. La foto non lascia il telefono.</li>
-        <li><strong>Fatto o posticipa dalla notifica</strong>, senza aprire l'app.</li>
-        <li><strong>Widget</strong> per la schermata principale con le prossime scadenze.</li>
-        <li><strong>Spese</strong>: quanto ti costano le scadenze, mese per mese.</li>
-        <li><strong>Condivisione con un codice QR</strong>, da telefono a telefono, senza internet.</li>
-        <li><strong>Backup</strong> manuale o automatico in una cartella che scegli tu.</li>
-        <li><strong>Tema chiaro e scuro</strong>.</li>
-      </ul>
-
-      <h2>Come installarla</h2>
-      <ol class="passi">
-        <li>Tocca <strong>Scarica ZeroLate</strong> dal telefono.</li>
-        <li>Apri il file scaricato.</li>
-        <li>Se il telefono lo chiede, consenti l'installazione da questa fonte
-          (Impostazioni › Installa app sconosciute) e torna indietro.</li>
-        <li>Tocca <strong>Installa</strong>.</li>
-      </ol>
-      <div class="nota">
-        <p>
-          Android può mostrare un avviso perché l'app non arriva dal Play
-          Store: è normale per le app scaricate da un sito. Gli
-          aggiornamenti futuri si installano allo stesso modo, sopra la
-          versione che hai, senza perdere i dati.
-        </p>
+    <section class="galleria">
+      <h2>Dentro l'app</h2>
+      <div class="striscia">
+        <figure>
+          <div class="telefono"><img src="/zerolate/img/nuova.webp" alt="Il modulo per una nuova scadenza con i modelli e le categorie" loading="lazy"></div>
+          <figcaption>Parti da un modello, o leggi la data da una foto.</figcaption>
+        </figure>
+        <figure>
+          <div class="telefono"><img src="/zerolate/img/mese.webp" alt="Il calendario del mese con i giorni di scadenza" loading="lazy"></div>
+          <figcaption>Il mese a colpo d'occhio.</figcaption>
+        </figure>
+        <figure>
+          <div class="telefono"><img src="/zerolate/img/archivio.webp" alt="L'archivio con le scadenze fatte e il timbro Fatto" loading="lazy"></div>
+          <figcaption>Quello che hai fatto, timbrato.</figcaption>
+        </figure>
       </div>
+    </section>
 
-      <h2>Privacy</h2>
-      <p>
-        ZeroLate non raccoglie, non invia e non condivide nessun dato:
-        non ha nemmeno il permesso di usare internet.
-        <a href="/zerolate/privacy/">Leggi l'informativa completa</a>.
-      </p>
+    <section class="installa" id="installa">
+      <div>
+        <h2>Come si installa</h2>
+        <p>
+          ZeroLate si scarica da qui, non dal Play Store. Ci vuole un
+          minuto.
+        </p>
+        <a class="bottone" href="https://github.com/giallocodelab/giallocodelab.github.io/releases/download/zerolate-1.0.0/ZeroLate-1.0.0.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM4 19h16v2H4z"/></svg>
+          Scarica ZeroLate
+        </a>
+        <p class="dettagli">Versione 1.0.0, 69&nbsp;MB.</p>
+      </div>
+      <div>
+        <ol class="passi">
+          <li><span>Dal telefono tocca <strong>Scarica ZeroLate</strong>.</span></li>
+          <li><span>Apri il file appena scaricato.</span></li>
+          <li><span>Se il telefono lo chiede, consenti l'installazione da questa fonte e torna indietro.</span></li>
+          <li><span>Tocca <strong>Installa</strong>.</span></li>
+        </ol>
+        <div class="nota">
+          <p>
+            Android può mostrare un avviso perché l'app non arriva dal Play
+            Store: succede con tutte le app scaricate da un sito. Le
+            versioni nuove si installano allo stesso modo, sopra quella che
+            hai, senza perdere i dati.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-      <h2>Contatti</h2>
-      <p>
-        Hai trovato un problema o hai un'idea? Scrivi a
-        <a href="mailto:giallocodelab@gmail.com?subject=ZeroLate">giallocodelab@gmail.com</a>,
-        oppure dall'app: Impostazioni › Contattaci.
-      </p>
-    </main>
-
-    <footer class="piede">
-      <p>© 2026 <a href="/">GialloCode Lab</a> · <a href="/zerolate/privacy/">Privacy</a></p>
-    </footer>
-  </div>
+  <footer class="piede">
+    <div class="dentro">
+      <p>© 2026 <a href="/">GialloCode Lab</a>. Domande o idee: <a href="mailto:giallocodelab@gmail.com?subject=ZeroLate">giallocodelab@gmail.com</a></p>
+      <p><a href="/zerolate/privacy/">Privacy</a></p>
+    </div>
+  </footer>
 </body>
 </html>
