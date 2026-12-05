@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GialloCode Lab</title>
-  <meta name="description" content="GialloCode Lab crea app Android semplici: offline, senza account e senza pubblicità.">
+  <meta name="description" content="Le app di GialloCode Lab.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/archivo-narrow-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/stile.css">
@@ -16,20 +16,18 @@
   </header>
 
   <main class="studio">
-    <h1>App piccole che fanno bene una cosa.</h1>
-    <p class="introduzione">
-      GialloCode Lab crea app Android semplici, che funzionano senza
-      internet, senza account e senza pubblicità.
-    </p>
-
+    <!-- Le app, una sotto l'altra: per un'app nuova si aggiunge un'altra
+         scheda come questa. -->
     <a class="app" href="/zerolate/">
-      <div class="telefono"><img src="/zerolate/img/agenda.webp" alt=""></div>
+      <div class="ventaglio" aria-hidden="true">
+        <div class="telefono"><img src="/zerolate/img/nuova.webp" alt=""></div>
+        <div class="telefono"><img src="/zerolate/img/agenda.webp" alt=""></div>
+        <div class="telefono"><img src="/zerolate/img/mese.webp" alt=""></div>
+      </div>
       <div>
+        <img class="icona-app" src="/zerolate/icona.svg" alt="">
         <h2>ZeroLate</h2>
-        <p>
-          Tutte le scadenze in un posto, dai documenti alle bollette, con
-          gli avvisi al momento giusto.
-        </p>
+        <p>Le scadenze, prima che scadano.</p>
         <span class="vai">Scopri ZeroLate</span>
       </div>
     </a>

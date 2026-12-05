@@ -99,16 +99,16 @@ p {
 .marchio {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 21px;
   text-decoration: none;
 }
 
 .marchio::before {
   content: "";
-  width: 16px;
-  height: 16px;
+  width: 19px;
+  height: 19px;
   background: var(--giallo);
   box-shadow: 0 0 0 2.5px var(--inchiostro);
 }
@@ -197,7 +197,7 @@ p {
 
 .apertura h1 {
   font-family: var(--stretto);
-  font-size: clamp(52px, 8.4vw, 104px);
+  font-size: clamp(44px, 6.4vw, 80px);
   line-height: 0.92;
   letter-spacing: -0.015em;
   margin: 0 0 24px;
@@ -520,7 +520,7 @@ p {
 
 .studio h1 {
   font-family: var(--stretto);
-  font-size: clamp(52px, 9vw, 112px);
+  font-size: clamp(40px, 6vw, 76px);
   line-height: 0.92;
   letter-spacing: -0.015em;
   margin: 0 0 24px;
@@ -533,10 +533,21 @@ p {
   max-width: 32em;
 }
 
+.app + .app {
+  margin-top: 32px;
+}
+
+.app .icona-app {
+  width: 64px;
+  height: 64px;
+  border-radius: 20%;
+  margin-bottom: 16px;
+}
+
 .app {
-  margin-top: 56px;
+  margin-top: 8px;
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 360px 1fr;
   gap: 40px;
   align-items: center;
   padding: 32px;
@@ -570,6 +581,59 @@ p {
   text-decoration-color: var(--segnale);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+/* Vetrina dello studio: una fila di schermate sfalsate. */
+.vetrina {
+  margin: 56px 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.vetrina .telefono {
+  max-width: none;
+  border-width: 7px;
+  border-radius: 30px;
+}
+
+.vetrina .telefono:nth-child(odd) {
+  margin-top: 48px;
+}
+
+.vetrina .telefono:nth-child(3) {
+  margin-top: 0;
+}
+
+/* Tre telefoni a ventaglio nella scheda di ZeroLate. */
+.ventaglio {
+  position: relative;
+  height: 400px;
+}
+
+.ventaglio .telefono {
+  position: absolute;
+  top: 20px;
+  width: 170px;
+  border-width: 6px;
+  border-radius: 26px;
+}
+
+.ventaglio .telefono:nth-child(1) {
+  left: 0;
+  transform: rotate(-7deg);
+}
+
+.ventaglio .telefono:nth-child(2) {
+  left: 95px;
+  top: 0;
+  z-index: 1;
+}
+
+.ventaglio .telefono:nth-child(3) {
+  left: 190px;
+  transform: rotate(7deg);
 }
 
 /* ---------- Piede ---------- */
@@ -646,8 +710,34 @@ p {
     padding: 24px;
   }
 
-  .app .telefono {
-    max-width: 180px;
+  .vetrina {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 46%;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .vetrina .telefono {
+    scroll-snap-align: start;
+  }
+
+  .ventaglio {
+    height: 330px;
+    max-width: 320px;
+  }
+
+  .ventaglio .telefono {
+    width: 140px;
+  }
+
+  .ventaglio .telefono:nth-child(2) {
+    left: 80px;
+  }
+
+  .ventaglio .telefono:nth-child(3) {
+    left: 160px;
   }
 
   .testata nav .solo-largo {
