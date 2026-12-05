@@ -515,7 +515,7 @@ p {
 .studio {
   max-width: var(--larghezza);
   margin: 0 auto;
-  padding: 48px 24px 72px;
+  padding: 4px 24px 72px;
 }
 
 .studio h1 {
@@ -537,20 +537,38 @@ p {
   margin-top: 32px;
 }
 
+/* Icona e nome dell'app sulla stessa riga, in alto nella scheda. */
+.app .titolo-app {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.app .titolo-app h2 {
+  margin: 0;
+}
+
 .app .icona-app {
-  width: 64px;
-  height: 64px;
+  flex: none;
+  width: 72px;
+  height: 72px;
   border-radius: 20%;
-  margin-bottom: 16px;
+}
+
+.app > div:last-child {
+  align-self: start;
+  padding-top: 36px;
 }
 
 .app {
-  margin-top: 8px;
+  margin-top: 0;
   display: grid;
   grid-template-columns: 360px 1fr;
-  gap: 40px;
+  gap: 48px;
   align-items: center;
-  padding: 32px;
+  max-width: 920px;
+  padding: 32px 32px 32px 64px;
   background: var(--carta-scura);
   text-decoration: none;
   border-left: 8px solid var(--segnale);
@@ -707,7 +725,7 @@ p {
 
   .app {
     grid-template-columns: 1fr;
-    padding: 24px;
+    padding: 24px 24px 24px 40px;
   }
 
   .vetrina {
