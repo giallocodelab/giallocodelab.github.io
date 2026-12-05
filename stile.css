@@ -512,6 +512,12 @@ p {
 
 /* ---------- Pagina dello studio ---------- */
 
+/* Testata e piede larghi quanto la scheda dell'app (920px + margini),
+   così "Scrivici" e l'email finiscono a filo con il riquadro. */
+.pagina-studio {
+  --larghezza: 968px;
+}
+
 .studio {
   max-width: var(--larghezza);
   margin: 0 auto;
